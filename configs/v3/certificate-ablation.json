@@ -1,0 +1,94 @@
+{
+  "modes": [
+    "progressive",
+    "bounded",
+    "certified",
+    "hybrid"
+  ],
+  "scenarios": [
+    {
+      "sources": 8,
+      "rows_per_source": 2048,
+      "k": 128,
+      "trials": 24,
+      "first_seed": 300,
+      "distribution": "uniform",
+      "route": {
+        "rtt_ms": 0.8,
+        "mbps": 200
+      },
+      "fabric_mbps": 200,
+      "name": "reference"
+    },
+    {
+      "sources": 8,
+      "rows_per_source": 2048,
+      "k": 128,
+      "trials": 24,
+      "first_seed": 300,
+      "distribution": "uniform",
+      "route": {
+        "rtt_ms": 0.8,
+        "mbps": 4
+      },
+      "fabric_mbps": 4,
+      "name": "low-bandwidth"
+    },
+    {
+      "sources": 8,
+      "rows_per_source": 2048,
+      "k": 128,
+      "trials": 24,
+      "first_seed": 300,
+      "distribution": "dominant",
+      "route": {
+        "rtt_ms": 1.5,
+        "mbps": 8
+      },
+      "fabric_mbps": 8,
+      "name": "dominant-source"
+    },
+    {
+      "sources": 8,
+      "rows_per_source": 2048,
+      "k": 128,
+      "trials": 24,
+      "first_seed": 300,
+      "distribution": "ties",
+      "route": {
+        "rtt_ms": 1.5,
+        "mbps": 8
+      },
+      "fabric_mbps": 8,
+      "name": "ties"
+    },
+    {
+      "sources": 8,
+      "rows_per_source": 2048,
+      "k": 128,
+      "trials": 24,
+      "first_seed": 300,
+      "distribution": "anti-seed",
+      "route": {
+        "rtt_ms": 30,
+        "mbps": 3
+      },
+      "fabric_mbps": 3,
+      "name": "anti-seed"
+    },
+    {
+      "sources": 8,
+      "rows_per_source": 2048,
+      "k": 1024,
+      "trials": 24,
+      "first_seed": 300,
+      "distribution": "uniform",
+      "route": {
+        "rtt_ms": 2,
+        "mbps": 10
+      },
+      "fabric_mbps": 10,
+      "name": "large-k"
+    }
+  ]
+}

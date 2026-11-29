@@ -1,0 +1,14 @@
+**
+!Dockerfile.v3
+!build.py
+!src/
+!src/**
+!topk/
+!topk/**
+!data/
+!data/sample.csv
+!configs/
+!configs/v3/
+!configs/v3/**
+**/__pycache__
+**/*.pyc

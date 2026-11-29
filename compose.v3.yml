@@ -1,0 +1,39 @@
+x-worker: &worker
+  image: topk-netsha-v3:local
+  build:
+    context: .
+    dockerfile: Dockerfile.v3
+  healthcheck:
+    test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 9201), 1).close()"]
+    interval: 1s
+    timeout: 2s
+    retries: 15
+
+services:
+  source0:
+    <<: *worker
+    command: ["source", "--id", "0", "--input", "data/sample.csv", "--bind", "0.0.0.0:9201"]
+  source1:
+    <<: *worker
+    command: ["source", "--id", "1", "--input", "data/sample.csv", "--bind", "0.0.0.0:9201"]
+  source2:
+    <<: *worker
+    command: ["source", "--id", "2", "--input", "data/sample.csv", "--bind", "0.0.0.0:9201"]
+  coordinator:
+    image: topk-netsha-v3:local
+    command: ["coordinator", "--bind", "0.0.0.0:9200", "--upstream", "0=source0:9201", "--upstream", "1=source1:9201", "--upstream", "2=source2:9201"]
+    depends_on:
+      source0: {condition: service_healthy}
+      source1: {condition: service_healthy}
+      source2: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 9200), 1).close()"]
+      interval: 1s
+      timeout: 2s
+      retries: 15
+  query:
+    image: topk-netsha-v3:local
+    profiles: ["demo"]
+    command: ["query", "--connect", "coordinator:9200", "--mode", "hybrid", "--k", "4", "--verify", "data/sample.csv"]
+    depends_on:
+      coordinator: {condition: service_healthy}

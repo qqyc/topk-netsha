@@ -1,0 +1,7 @@
+{
+  "route": {
+    "rtt_ms": 1.5,
+    "mbps": 8
+  },
+  "fabric_mbps": 8
+}

@@ -1,0 +1,21 @@
+FROM python:3.12-slim-bookworm AS build
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends g++ \
+    && rm -rf /var/lib/apt/lists/*
+COPY build.py ./
+COPY src/ src/
+RUN python build.py
+
+FROM python:3.12-slim-bookworm
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system topk && useradd --system --gid topk topk
+COPY --from=build /app/build/ build/
+COPY build.py ./
+COPY topk/ topk/
+COPY data/sample.csv data/sample.csv
+COPY configs/v3/ configs/v3/
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+USER topk
+ENTRYPOINT ["python", "-m", "topk.v3"]

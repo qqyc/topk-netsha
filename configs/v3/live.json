@@ -1,0 +1,138 @@
+{
+  "profiles": [
+    {
+      "rtt_ms": 25,
+      "mbps": 100,
+      "sources": 8,
+      "k": 128,
+      "rows_per_source": 1024,
+      "distribution": "uniform",
+      "trials": 20,
+      "modes": [
+        "tree",
+        "progressive",
+        "merge",
+        "bounded",
+        "adaptive",
+        "hybrid"
+      ],
+      "workers": [
+        8
+      ],
+      "name": "latency"
+    },
+    {
+      "rtt_ms": 1.5,
+      "mbps": 4,
+      "sources": 8,
+      "k": 128,
+      "rows_per_source": 1024,
+      "distribution": "uniform",
+      "trials": 20,
+      "modes": [
+        "tree",
+        "progressive",
+        "merge",
+        "bounded",
+        "adaptive",
+        "hybrid"
+      ],
+      "workers": [
+        8
+      ],
+      "name": "narrow"
+    },
+    {
+      "rtt_ms": 8,
+      "mbps": 20,
+      "sources": 8,
+      "k": 128,
+      "rows_per_source": 1024,
+      "distribution": "uniform",
+      "trials": 20,
+      "modes": [
+        "tree",
+        "progressive",
+        "bounded",
+        "adaptive",
+        "hybrid"
+      ],
+      "workers": [
+        8
+      ],
+      "name": "independent-loss",
+      "loss": [
+        "random",
+        "1.5%"
+      ],
+      "expected_loss": 0.015
+    },
+    {
+      "rtt_ms": 8,
+      "mbps": 20,
+      "sources": 8,
+      "k": 128,
+      "rows_per_source": 1024,
+      "distribution": "uniform",
+      "trials": 20,
+      "modes": [
+        "tree",
+        "progressive",
+        "bounded",
+        "adaptive",
+        "hybrid"
+      ],
+      "workers": [
+        8
+      ],
+      "name": "burst-loss",
+      "loss": [
+        "gemodel",
+        "2%",
+        "30%",
+        "85%",
+        "0.2%"
+      ],
+      "expected_loss": 0.04
+    },
+    {
+      "rtt_ms": 1.5,
+      "mbps": 8,
+      "sources": 8,
+      "k": 128,
+      "rows_per_source": 1024,
+      "distribution": "dominant",
+      "trials": 20,
+      "modes": [
+        "tree",
+        "progressive",
+        "merge",
+        "bounded",
+        "adaptive",
+        "hybrid"
+      ],
+      "workers": [
+        8
+      ],
+      "name": "dominant"
+    },
+    {
+      "rtt_ms": 16,
+      "mbps": 20,
+      "sources": 8,
+      "k": 128,
+      "rows_per_source": 1024,
+      "distribution": "dominant",
+      "trials": 20,
+      "modes": [
+        "tree",
+        "hybrid"
+      ],
+      "workers": [
+        1,
+        8
+      ],
+      "name": "concurrency"
+    }
+  ]
+}

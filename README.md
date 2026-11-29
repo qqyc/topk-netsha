@@ -1,4 +1,23 @@
-# Top-K NetSHa v2
+# TopK-NetSHA v3
+
+针对不可变分片执行精确 Top-K 查询。v3 根据每源 RTT、带宽和每 KiB 通信价格制订首轮发送额度，再根据各源未发送候选的首尾排名证据决定向哪些源继续取数。查询完成时使用实际接收记录判定精确性。
+
+```powershell
+python build.py
+python -m unittest discover -s tests -v
+python -m topk.v3 simulate --distribution dominant --profile configs/v3/low-bandwidth.json
+python -m topk.v3 bench --config configs/v3/matrix.json --out runs/v3-model
+```
+
+Python 3.10+，C++17 编译器。主实验和测试使用标准库。作图依赖见 `requirements-plot.txt`。
+
+- [协议、算法证明及 v2 复审](docs/v3/design.md)
+- [独立 TCP 服务、Compose、netem、BMv2 与复现命令](docs/v3/reproduce.md)
+- [技术评估、实测数据与负面结果](docs/v3/report.md)
+
+---
+
+## Top-K NetSHa v2 入口
 
 给每个分片上的记录一个已经算好的整数分数，从所有分片返回分数最高的 K 条。C++17 实现选择算法，Python 标准库实现查询、网络协议和实验。支持独立进程的 TCP 软件交换机，以及可复现的 UDP 故障实验。
 

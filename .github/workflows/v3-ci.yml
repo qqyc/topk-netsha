@@ -1,0 +1,66 @@
+name: Top-K v3
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  software:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and test
+        run: |
+          python build.py
+          python -m unittest discover -s tests -v
+      - name: Reproduce smoke matrix
+        run: python -m topk.v3 bench --limit-seeds 1 --out runs/ci-model
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-smoke
+          path: runs/ci-model
+      - name: Test container deployment
+        run: |
+          docker compose -f compose.v3.yml up -d --build --wait
+          docker compose -f compose.v3.yml run --rm query
+      - name: Stop container services
+        if: always()
+        run: docker compose -f compose.v3.yml down
+
+  netem:
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kernel network smoke
+        run: |
+          python3 build.py
+          sudo python3 -m scripts.netem_v3 --limit 1 --out runs/ci-netem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: netem-smoke
+          path: runs/ci-netem
+
+  bmv2:
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install P4 toolchain on temporary runner
+        run: |
+          base='https://download.opensuse.org/repositories/home:/p4lang/xUbuntu_24.04'
+          curl -fsSL "$base/Release.key" | gpg --dearmor | sudo tee /usr/share/keyrings/p4lang-ci.gpg >/dev/null
+          printf 'deb [signed-by=/usr/share/keyrings/p4lang-ci.gpg] %s/ /\n' "$base" | sudo tee /etc/apt/sources.list.d/p4lang-ci.list
+          sudo apt-get update
+          sudo apt-get install -y p4lang-p4c p4lang-bmv2 python3-thrift
+      - name: Compile and test P4 data plane
+        run: |
+          mkdir -p build
+          p4c-bm2-ss --std p4-16 -o build/topk_gate.json p4/topk_gate.p4
+          sudo python3 -m scripts.p4_smoke --json build/topk_gate.json
