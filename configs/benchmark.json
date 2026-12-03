@@ -1,0 +1,244 @@
+{
+  "network": [
+    {
+      "name": "uniform",
+      "sources": 8,
+      "rows_per_source": 4096,
+      "distribution": "uniform",
+      "k": 100,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "widths": [
+        null,
+        0,
+        1,
+        64
+      ]
+    },
+    {
+      "name": "skewed",
+      "sources": 8,
+      "rows_per_source": 4096,
+      "distribution": "skewed",
+      "k": 100,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "widths": [
+        null,
+        0,
+        1,
+        64
+      ]
+    },
+    {
+      "name": "ties",
+      "sources": 8,
+      "rows_per_source": 4096,
+      "distribution": "ties",
+      "k": 100,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "widths": [
+        null,
+        0,
+        1,
+        64
+      ]
+    },
+    {
+      "name": "increasing",
+      "sources": 8,
+      "rows_per_source": 4096,
+      "distribution": "increasing",
+      "k": 100,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "widths": [
+        null,
+        0,
+        1,
+        64
+      ]
+    },
+    {
+      "name": "large-k",
+      "sources": 8,
+      "rows_per_source": 4096,
+      "distribution": "uniform",
+      "k": 1000,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "widths": [
+        null
+      ]
+    },
+    {
+      "name": "wide-fan-in",
+      "sources": 32,
+      "rows_per_source": 2048,
+      "distribution": "uniform",
+      "k": 100,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "widths": [
+        null
+      ]
+    },
+    {
+      "name": "loss-1pct",
+      "sources": 8,
+      "rows_per_source": 1024,
+      "distribution": "uniform",
+      "k": 100,
+      "loss": 0.01,
+      "duplicate": 0.03,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ]
+    },
+    {
+      "name": "loss-5pct",
+      "sources": 8,
+      "rows_per_source": 1024,
+      "distribution": "uniform",
+      "k": 100,
+      "loss": 0.05,
+      "duplicate": 0.03,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ]
+    },
+    {
+      "name": "loss-10pct",
+      "sources": 8,
+      "rows_per_source": 1024,
+      "distribution": "uniform",
+      "k": 100,
+      "loss": 0.1,
+      "duplicate": 0.03,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        88,
+        99,
+        110
+      ]
+    },
+    {
+      "name": "loss-10pct-no-retry",
+      "sources": 8,
+      "rows_per_source": 1024,
+      "distribution": "uniform",
+      "k": 100,
+      "loss": 0.1,
+      "duplicate": 0.03,
+      "attempts": 1,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55,
+        66,
+        77,
+        88,
+        99,
+        110
+      ]
+    },
+    {
+      "name": "loopback-udp",
+      "sources": 8,
+      "rows_per_source": 1024,
+      "distribution": "uniform",
+      "k": 100,
+      "backend": "udp",
+      "loss": 0.1,
+      "duplicate": 0.03,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ]
+    }
+  ],
+  "cpu": [
+    {
+      "name": "uniform-100k-k100",
+      "n": 100000,
+      "k": 100,
+      "distribution": "uniform",
+      "seed": 42,
+      "repeats": 9
+    },
+    {
+      "name": "uniform-1m-k100",
+      "n": 1000000,
+      "k": 100,
+      "distribution": "uniform",
+      "seed": 42,
+      "repeats": 9
+    },
+    {
+      "name": "increasing-100k-k100",
+      "n": 100000,
+      "k": 100,
+      "distribution": "increasing",
+      "seed": 42,
+      "repeats": 9
+    },
+    {
+      "name": "increasing-100k-k1000",
+      "n": 100000,
+      "k": 1000,
+      "distribution": "increasing",
+      "seed": 42,
+      "repeats": 9
+    }
+  ]
+}
